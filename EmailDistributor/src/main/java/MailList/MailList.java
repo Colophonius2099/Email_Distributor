@@ -1,5 +1,6 @@
 package MailList;
 
+import Configurations.SpecialRules;
 import Filter.FilterHelper;
 import ScoregDataSctructure.ScoregMemberComplete;
 import lombok.Getter;
@@ -13,32 +14,38 @@ public class MailList {
     private final FilterHelper.Distributor distributor;
     private final List<String> mailList;
     private final List<String> authorisations;
+    private final SpecialRules specialRulesList;
 
     public MailList(List<ScoregMemberComplete> memberCompletes, FilterHelper.Distributor distributor) {
         this.distributor = distributor;
+        this.specialRulesList = SpecialRules.GET_INSTANCE();
         this.name = distributor.name();
         this.mailList = new ArrayList<>();
         this.authorisations = new ArrayList<>();
-        authorisations.add("info@pfadfindergruppe71.at");
 
         FilterHelper filterHelper = new FilterHelper();
         List<ScoregMemberComplete> filtered = filterHelper.filterList(memberCompletes, distributor);
         filtered.forEach(s ->
-                mailList.addAll(
-                        s.getRelevantEmails(
-                                filterHelper.isTeilnehmer(s)
-                        )
-                )
+                s.getRelevantEmails(filterHelper.isTeilnehmer(s)).forEach(this::addToMailList)
         );
+        specialRulesList.getWhiteListMap().get(distributor).forEach(s -> mailList.add(s));
+        mailList.stream().filter(specialRulesList.filterBlacklisted(distributor));
+
 
         List<ScoregMemberComplete> authorisationFiltered = filterHelper.filterListForAuthorization(memberCompletes, distributor);
         authorisationFiltered.forEach(s ->
-                authorisations.addAll(
-                        s.getRelevantEmails(
-                                filterHelper.isTeilnehmer(s)
-                        )
-                )
+                s.getRelevantEmails(filterHelper.isTeilnehmer(s)).forEach(this::addToAuthorisations)
         );
+        specialRulesList.getSpecialAuthorisationsListMap().get(distributor).forEach(s -> authorisations.add(s));
+        authorisations.stream().filter(specialRulesList.filterBlacklisted(distributor));
+    }
+
+    private void addToMailList(String emailAddress) {
+        if (!mailList.contains(emailAddress)) mailList.add(emailAddress);
+    }
+
+    private void addToAuthorisations(String emailAddress) {
+        if (!authorisations.contains(emailAddress)) authorisations.add(emailAddress);
     }
 
     private String generateDiscription(FilterHelper.Distributor distributor) {

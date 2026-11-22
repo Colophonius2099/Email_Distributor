@@ -22,7 +22,7 @@ Das ist die Form den config.json, mit Erklärung:
 				  "Logging Filepath": "FILL OUT - MAY BE LEFT EMPTY",
 								--> 	Wohin die Logs hingeschrieben werden sollen.  Logs verzeichnen Prozess und Fehler des Programmes. Logs sind nach Datum sortiert
 										Wenn nicht konfiguriert wird ein Ordner 'Logs' erstellt. Dieser befindet sich im selben Ordner wie 'EmailDistributor.jar'.						
-				  "Selected Mail Lists": ["WiWoe", "GuSp", "CaEx", "RaRo", "Info", "ScoutFix", "Gruppenrat"],
+				  "Selected Mail Lists": ["WiWoe", "GuSp", "CaEx", "RaRo", "Gruppe", "Elternrat", "ScoutFix", "Gruppenrat"],
 								--> 	Welche Mail list erstellt werden soll, die in der Liste oben, sind alle derzeit möglichen.		  
 				  "Scoreg Login Username": "",
 				  				--> 	Dein Scoreg Login Username

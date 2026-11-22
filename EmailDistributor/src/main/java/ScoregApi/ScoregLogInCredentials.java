@@ -1,6 +1,6 @@
 package ScoregApi;
 
-import Main.ConfigReader;
+import Configurations.ConfigReader;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.HttpHeaders;
 

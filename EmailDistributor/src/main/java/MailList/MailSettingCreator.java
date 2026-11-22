@@ -2,7 +2,7 @@ package MailList;
 
 import Filter.FilterHelper;
 import Logger.MyLogger;
-import Main.ConfigReader;
+import Configurations.ConfigReader;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 
@@ -57,10 +57,11 @@ public class MailSettingCreator {
     protected void generateCSVFile(Set<FilterHelper.Distributor> selectedDistributors) {
         logger.log("Started generating CSV");
 
-        StringBuilder csvText = new StringBuilder("info; Sendet emails weiter an orignale Info; info@pfadfindergruppe71.at\n");
+        StringBuilder csvText = new StringBuilder(
+                "info; Sendet emails weiter an orignale Info; info@pfadfindergruppe71.at\n");
 
         for (FilterHelper.Distributor distributor: selectedDistributors) {
-            csvText.append(distributor.name()).append("; Sendet emails an webmaster zur verteilung; webmaster@pfadfindergruppewien71.at\n");
+            csvText.append(distributor.name().toLowerCase()).append("; Sendet emails an webmaster zur verteilung; webmaster@pfadfindergruppewien71.at\n");
         }
 
         String dir = filePath;

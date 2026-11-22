@@ -1,6 +1,6 @@
 package Logger;
 
-import Main.ConfigReader;
+import Configurations.ConfigReader;
 
 import java.io.File;
 import java.io.IOException;

@@ -6,6 +6,7 @@ import Filter.FilterHelper;
 import ScoregApi.ScoregDataLoader;
 import ScoregApi.ScoregLogInCredentials;
 import ScoregDataSctructure.ScoregMemberComplete;
+import Configurations.ConfigReader;
 
 import java.util.List;
 import java.util.concurrent.ExecutionException;

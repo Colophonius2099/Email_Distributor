@@ -1,4 +1,4 @@
-package Main;
+package Configurations;
 
 import Filter.FilterHelper;
 import Logger.MyLogger;
@@ -40,6 +40,9 @@ public class ConfigReader {
 
     private JsonNode config;
 
+    @Getter
+    private Path specialRulesFilePath;
+
     private MyLogger logger;
 
     private ConfigReader() {
@@ -57,6 +60,7 @@ public class ConfigReader {
 
         try {
             configDirectory = getConfigPath(getApplicationDirectory());
+            specialRulesFilePath = getWhiteAndBlackListPath(getApplicationDirectory());
         } catch (URISyntaxException e) {
             throw new RuntimeException(e);
         }
@@ -136,6 +140,11 @@ public class ConfigReader {
                 .resolve("configSettings.json");
     }
 
+    private static Path getWhiteAndBlackListPath(Path appPath) throws URISyntaxException {
+        return appPath
+                .resolve("specialRules.json");
+    }
+
     public static ConfigReader getInstance() {
         if (Objects.isNull(instance)) {
             instance = new ConfigReader();
@@ -144,7 +153,11 @@ public class ConfigReader {
     }
 
     public List<String> getProperty(String key) {
-        JsonNode retValue = config.path(key);
+        return getProperty(config, key);
+    }
+
+    public List<String> getProperty(JsonNode node, String key) {
+        JsonNode retValue = node.path(key);
         if(retValue.isArray()){
             Iterator<JsonNode> elements = retValue.elements();
             List<String> list = new ArrayList<>();

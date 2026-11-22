@@ -2,7 +2,7 @@ package MailList;
 
 import Filter.FilterHelper;
 import Logger.MyLogger;
-import Main.ConfigReader;
+import Configurations.ConfigReader;
 
 import java.io.File;
 import java.io.FileWriter;
